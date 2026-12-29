@@ -164,6 +164,23 @@ refused", not "Windows is broken".
    do **not** try to continue into Windows: power off, cold boot, F8 -> Windows
    Boot Manager.
 
+**If the custom `RTX30 UNLOCK` entry itself misbehaves on a headless single-GPU
+box** (no visible console at POST): try the one-off **F8** boot-menu route above
+(step 2) first and select **Windows Boot Manager**; it does not change the entry
+or any firmware setting. If that is not available, @captainhasarrived reported in
+issue #3 that on their ASUS PRIME Z690-P, holding the power button 5–10 s, powering
+on, pressing **DEL** to enter firmware setup, loading **Optimized Defaults**
+(**F5**) and saving (**F10**) removed the custom entry and let Windows boot normally
+again. This is one board's result, not a guarantee. Optimized Defaults resets the
+whole firmware configuration: it may undo settings the machine relies on (memory
+XMP/overclocking profile, fan or thermal tuning, CPU undervolt, storage/Secure Boot
+options, boot order) and can remove the installer-created boot entry. Before doing
+it, record any non-default settings you need; if the system drive is encrypted with
+BitLocker, make sure you have the recovery key. Re-check firmware settings and boot
+order after Windows starts. The unlocker itself makes no `SetVariable` calls, but
+that does not undo what a firmware reset changes; it modifies GPU runtime state
+(SS0, SS1 and the V67 payload's `FEAT_OVR_PLM`), not firmware variables.
+
 Common `stage=` values (from the source and the reference logs):
 
 | `stage=` / symptom | Meaning | Fix |

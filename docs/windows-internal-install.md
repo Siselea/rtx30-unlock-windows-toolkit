@@ -168,3 +168,10 @@ mountvol X: /P
 
 The application accepts a boot volume if it is a USB device **or** a GPT ESP
 (`GU_SSD_EXPERIMENT` build flag), which is why the partition uses the ESP type GUID.
+
+**Do not reuse partition numbers across reboots.** Disk and partition numbers are
+not stable; the unlock partition can be `#4` after a reboot when it was `#6`
+before. The install and removal scripts always locate it by volume label
+(`RTX30UNLOCK`) and volume GUID. If you inspect or modify it by hand, re-read the
+current disk/partition layout (or use the volume GUID) instead of copying numbers
+from an earlier boot.
