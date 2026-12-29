@@ -164,6 +164,16 @@ refused", not "Windows is broken".
    do **not** try to continue into Windows: power off, cold boot, F8 -> Windows
    Boot Manager.
 
+**If the custom `RTX30 UNLOCK` entry itself misbehaves on a headless single-GPU
+box** (no visible console at POST): the recovery reported by @captainhasarrived in
+issue #3 (ASUS PRIME Z690-P) is hold the power button 5–10 s, power on, hold **DEL**
+to enter the firmware setup, load **Optimized Defaults** (**F5**) and save (**F10**) —
+on their board this removes the custom entry and the machine boots Windows normally
+again. The one-off **F8** boot-menu route above (step 2) also works without touching
+the entry. This is safe specifically because, per the reporter's source scan, the
+application writes only two volatile GPU registers and makes no `SetVariable` calls,
+so there is no firmware state to recover from.
+
 Common `stage=` values (from the source and the reference logs):
 
 | `stage=` / symptom | Meaning | Fix |
