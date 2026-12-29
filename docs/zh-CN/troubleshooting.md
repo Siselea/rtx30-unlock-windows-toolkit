@@ -144,6 +144,19 @@ Get-Partition | Where-Object { $_.GptType -eq '{c12a7328-f81f-11d2-ba4b-00a0c93e
 4. 若日志出现 `STOP: cleanup cannot be proven. Resources remain reserved.`，
    **不要**试图继续进 Windows：断电、冷启动、F8 → Windows Boot Manager。
 
+**当自定义的 `RTX30 UNLOCK` 启动项本身在无显示器控制台的独显机器上出问题时**
+（POST 阶段看不到画面）：先试上文第 2 步的一次性 **F8** 启动菜单，选择
+**Windows Boot Manager**；它不改启动项，也不改固件设置。若不可用，
+@captainhasarrived 在 issue #3 报告：在 ASUS PRIME Z690-P 上，长按电源键 5–10 秒
+断电，再开机按 **DEL** 进入固件设置，载入 **Optimized Defaults（F5）** 并保存
+（**F10**），自定义启动项被移除，Windows 恢复正常启动。这是该主板的实测结果，
+不是通用保证。Optimized Defaults 会重置整套固件配置：可能撤销机器依赖的设置
+（内存 XMP/超频配置、风扇或温度策略、CPU 降压、存储/Secure Boot 选项、启动顺序），
+也可能移除安装器创建的启动项。操作前请记录所需的非默认设置；若系统盘启用了
+BitLocker，请确认已持有恢复密钥。进入 Windows 后请复查固件设置和启动顺序。
+解锁器自身不调用 `SetVariable`，但这并不能撤销固件重置带来的变化；它修改的是
+GPU 运行期状态（SS0、SS1 以及 V67 载荷的 `FEAT_OVR_PLM`），不是固件变量。
+
 常见 `stage=`（来自源码与参考机日志）：
 
 | `stage=` / 现象 | 含义 | 处理 |
